@@ -2,6 +2,21 @@
 
 TickRiver is a local Windows time tracker in C# and WPF. Enter an optional description, choose a project, and press Start or Stop. Clients and projects organize time and billing; no tasks, inbox, account, or cloud service are required.
 
+## Screenshots
+
+The screenshots use fictional clients, projects, and time entries.
+
+![Time Tracker with a running timer, live totals, and recent entries](docs/screenshots/time-tracker.png)
+
+<details>
+<summary>See Reports and Projects</summary>
+
+![Reports summary with a daily hours chart and export controls](docs/screenshots/reports.png)
+
+![Projects with color markers, client rates, and project rate overrides](docs/screenshots/projects.png)
+
+</details>
+
 ## Run the application
 
 The portable Windows x64 build is in `artifacts\TickRiver`. Open `TickRiver.exe` and keep the entire folder together, including `TickRiver.Mcp.exe`. The build includes its .NET runtime. For a stable location, copy the folder to `%LOCALAPPDATA%\Programs\TickRiver` before the first launch.
