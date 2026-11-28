@@ -2,20 +2,7 @@
 
 TickRiver is a local Windows time tracker in C# and WPF. Enter an optional description, choose a project, and press Start or Stop. Clients and projects organize time and billing; no tasks, inbox, account, or cloud service are required.
 
-## Screenshots
-
-The screenshots use fictional clients, projects, and time entries.
-
 ![Time Tracker with a running timer, live totals, and recent entries](docs/screenshots/time-tracker.png)
-
-<details>
-<summary>See Reports and Projects</summary>
-
-![Reports summary with a daily hours chart and export controls](docs/screenshots/reports.png)
-
-![Projects with color markers, client rates, and project rate overrides](docs/screenshots/projects.png)
-
-</details>
 
 ## Run the application
 
@@ -24,6 +11,8 @@ The portable Windows x64 build is in `artifacts\TickRiver`. Open `TickRiver.exe`
 Create a client with a currency and default hourly rate, then a project. Projects inherit the current client rate or use an explicit override. Entries record their applied rate and currency, so changes do not recalculate past work. Archiving preserves history.
 
 Projects automatically receive a consistent muted color. A small rounded square identifies each project in the tracker, detailed reports, project list and timer selector. Choose a swatch under **Project color** when creating or editing a project, or choose **Automatic** to restore its default. Colors are stored in `tickriver.sqlite.project-colors.json` beside the database; include this file when moving or restoring your color preferences.
+
+![Projects with color markers, client rates, and project rate overrides](docs/screenshots/projects.png)
 
 Minimizing leaves TickRiver on the taskbar. Closing the window or choosing Exit TickRiver quits the desktop app. With an active timer, choose whether to stop and save it, keep counting while the app is closed, or cancel closing. Timers use a saved start time and survive restart without a background UI process. The MCP server runs independently and can still read entries and control timers while the desktop app is closed. Launch TickRiver from the desktop or Start menu to reopen it; if it is already open, this brings the existing instance forward. Only completed entries contribute to reports. Continue starts a new session for an existing entry at the current project rate.
 
@@ -38,6 +27,8 @@ Data is stored in `%LOCALAPPDATA%\TickRiver\tickriver.sqlite`, separately from a
 ## Reports and invoice exports
 
 Reports offer day, week, month, quarter, and year presets plus custom inclusive start and end dates. Weeks start Monday; reporting uses this computer’s local time zone. Overnight work is split across the correct days, including daylight-saving changes. Choose a client or project, or show only unbilled work. Click a chart bar to view that day’s entries; Apply restores the whole range.
+
+![Reports summary with a daily hours chart and export controls](docs/screenshots/reports.png)
 
 The date preset and valid custom dates are remembered across restarts. Relative presets such as **This month** are recalculated when TickRiver starts; **Custom range** restores the exact selected dates, including ranges reached with the previous/next buttons. Custom dates are remembered as soon as both dates form a valid range, without needing Apply. Preferences are stored in `tickriver.sqlite.report-range.json` beside the database.
 
