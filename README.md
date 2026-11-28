@@ -1,6 +1,8 @@
 # TickRiver
 
-TickRiver is a local Windows time tracker in C# and WPF. Enter an optional description, choose a project, and press Start or Stop. Clients and projects organize time and billing; no tasks, inbox, account, or cloud service are required.
+Track time on Windows with a database that stays on your PC. TickRiver requires no account or cloud storage.
+
+TickRiver automatically sets up its integration with supported AI assistants it detects at startup, including Codex, Claude Code, and Claude Desktop. Once connected, add time entries or ask “How many hours did I work on this project last week?” right from your assistant.
 
 ![Time Tracker with a running timer, live totals, and recent entries](docs/screenshots/time-tracker.png)
 
@@ -13,6 +15,8 @@ Create a client with a currency and default hourly rate, then a project. Project
 Projects automatically receive a consistent muted color. A small rounded square identifies each project in the tracker, detailed reports, project list and timer selector. Choose a swatch under **Project color** when creating or editing a project, or choose **Automatic** to restore its default. Colors are stored in `tickriver.sqlite.project-colors.json` beside the database; include this file when moving or restoring your color preferences.
 
 ![Projects with color markers, client rates, and project rate overrides](docs/screenshots/projects.png)
+
+In Time Tracker, choose a project, add an optional description, and press **Start**. Press **Stop** to save the entry.
 
 Minimizing leaves TickRiver on the taskbar. Closing the window or choosing Exit TickRiver quits the desktop app. With an active timer, choose whether to stop and save it, keep counting while the app is closed, or cancel closing. Timers use a saved start time and survive restart without a background UI process. The MCP server runs independently and can still read entries and control timers while the desktop app is closed. Launch TickRiver from the desktop or Start menu to reopen it; if it is already open, this brings the existing instance forward. Only completed entries contribute to reports. Continue starts a new session for an existing entry at the current project rate.
 
